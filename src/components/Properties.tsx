@@ -282,16 +282,71 @@ function Thumb({ image }: { image?: CanvasImageSource & { width: number; height:
 
 /* ---------- Composition (nothing selected) ---------- */
 
-const canvasPresets = [
-  ['720x1280', 'Vertical · 720 × 1280'],
-  ['1080x1920', 'Vertical · 1080 × 1920'],
-  ['1280x720', 'Landscape · 1280 × 720'],
-  ['1920x1080', 'Landscape · 1920 × 1080'],
-  ['1080x1080', 'Square · 1080 × 1080'],
-  ['1080x1350', 'Portrait · 1080 × 1350'],
-  ['1920x480', 'Lower third · 1920 × 480'],
-  ['3840x2160', '4K · 3840 × 2160'],
+type CanvasPreset = [value: string, label: string]
+/** Every size appears once, so a size always maps to exactly one option. */
+const canvasPresetGroups: { label: string; presets: CanvasPreset[] }[] = [
+  {
+    label: 'Common',
+    presets: [
+      ['720x1280', 'Vertical · 720 × 1280'],
+      ['1080x1920', 'Vertical · 1080 × 1920'],
+      ['1280x720', 'Landscape · 1280 × 720'],
+      ['1920x1080', 'Landscape · 1920 × 1080'],
+      ['1080x1080', 'Square · 1080 × 1080'],
+      ['1080x1350', 'Portrait · 1080 × 1350'],
+      ['1920x480', 'Lower third · 1920 × 480'],
+      ['3840x2160', '4K · 3840 × 2160'],
+    ],
+  },
+  {
+    label: 'Aspect ratios · vertical',
+    presets: [
+      ['1080x1620', '2:3 · 1080 × 1620'],
+      ['1080x1440', '3:4 · 1080 × 1440'],
+      ['1080x2400', '9:20 · 1080 × 2400'],
+      ['1080x2520', '9:21 · 1080 × 2520'],
+    ],
+  },
+  {
+    label: 'Aspect ratios · horizontal',
+    presets: [
+      ['1350x1080', '5:4 · 1350 × 1080'],
+      ['1440x1080', '4:3 · 1440 × 1080'],
+      ['1620x1080', '3:2 · 1620 × 1080'],
+      ['1728x1080', '16:10 · 1728 × 1080'],
+      ['2160x1080', '2:1 · 2160 × 1080'],
+      ['2520x1080', '21:9 · 2520 × 1080'],
+      ['3840x1080', '32:9 · 3840 × 1080'],
+    ],
+  },
+  {
+    label: 'Phones',
+    presets: [
+      ['750x1334', 'iPhone SE · 750 × 1334'],
+      ['1179x2556', 'iPhone 16 / 15 · 1179 × 2556'],
+      ['1206x2622', 'iPhone 16 Pro · 1206 × 2622'],
+      ['1290x2796', 'iPhone 16 Plus / 15 Plus · 1290 × 2796'],
+      ['1320x2868', 'iPhone 16 Pro Max · 1320 × 2868'],
+      ['1080x2340', 'Galaxy S24 · 1080 × 2340'],
+      ['1440x3120', 'Galaxy S24 Ultra · 1440 × 3120'],
+      ['1080x2424', 'Pixel 9 · 1080 × 2424'],
+      ['1344x2992', 'Pixel 9 Pro XL · 1344 × 2992'],
+    ],
+  },
+  {
+    label: 'Tablets & computers',
+    presets: [
+      ['1488x2266', 'iPad mini · 1488 × 2266'],
+      ['1668x2420', 'iPad Pro 11" · 1668 × 2420'],
+      ['2064x2752', 'iPad Pro 13" · 2064 × 2752'],
+      ['2560x1664', 'MacBook Air 13" · 2560 × 1664'],
+      ['3024x1964', 'MacBook Pro 14" · 3024 × 1964'],
+      ['3456x2234', 'MacBook Pro 16" · 3456 × 2234'],
+      ['2560x1440', 'Desktop QHD · 2560 × 1440'],
+    ],
+  },
 ]
+const canvasPresets = canvasPresetGroups.flatMap((g) => g.presets)
 function CompositionSettings({ project: p, patch }: { project: Project; patch: Patch }) {
   const group = useGroups()
   const [locked, setLocked] = useState(false)
@@ -329,10 +384,14 @@ function CompositionSettings({ project: p, patch }: { project: Project; patch: P
                   Custom · {p.width} × {p.height}
                 </option>
               )}
-              {canvasPresets.map(([value, label]) => (
-                <option key={value} value={value}>
-                  {label}
-                </option>
+              {canvasPresetGroups.map((g) => (
+                <optgroup key={g.label} label={g.label}>
+                  {g.presets.map(([value, label]) => (
+                    <option key={value} value={value}>
+                      {label}
+                    </option>
+                  ))}
+                </optgroup>
               ))}
             </select>
           </Field>
