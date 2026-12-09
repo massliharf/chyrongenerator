@@ -1204,7 +1204,17 @@ function ChyronEditor({ active }: { active: boolean }) {
                 onEditText={commands.editText}
                 onLayerMenu={openLayerMenu}
               />
-              {guides && <div className="safe-guides" />}
+              {guides && (
+                <div className="safe-guides" aria-hidden="true">
+                  <div className="safe-guides__action">
+                    <span>Action safe 90%</span>
+                  </div>
+                  <div className="safe-guides__title">
+                    <span>Title safe 80%</span>
+                  </div>
+                  <div className="safe-guides__center" />
+                </div>
+              )}
               {!hasArtwork(project) && (
                 <div className="empty-canvas">
                   <strong>Nothing to show yet</strong>

@@ -47,6 +47,7 @@ export function snapPosition(
   const snap: SnapState = { x: null, y: null }
 
   const hw = ((bounds.width / p.width) * 100) / 2
+  const hh = ((bounds.height / p.height) * 100) / 2
 
   // 1. Center snap (X: 50%)
   if (Math.abs(rawX - 50) < threshold) {
@@ -91,6 +92,21 @@ export function snapPosition(
   else if (Math.abs(rawY - 25) < threshold) {
     y = 25
     snap.y = { position: 25, label: 'Upper Third' }
+  }
+  // 4. Top / bottom edges to the title-safe (10%) and action-safe (5%) lines,
+  //    matching the horizontal snaps above and the guides drawn on the canvas.
+  else if (Math.abs(rawY - hh - 10) < threshold) {
+    y = 10 + hh
+    snap.y = { position: 10, label: 'Top Safe (10%)' }
+  } else if (Math.abs(rawY - hh - 5) < threshold) {
+    y = 5 + hh
+    snap.y = { position: 5, label: 'Top (5%)' }
+  } else if (Math.abs(rawY + hh - 90) < threshold) {
+    y = 90 - hh
+    snap.y = { position: 90, label: 'Bottom Safe (90%)' }
+  } else if (Math.abs(rawY + hh - 95) < threshold) {
+    y = 95 - hh
+    snap.y = { position: 95, label: 'Bottom (95%)' }
   }
 
   return {

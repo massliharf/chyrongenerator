@@ -195,6 +195,7 @@ export const ARTBOARD_PRESETS = [
   { id: 'square', name: 'Square post', width: 1080, height: 1080 },
   { id: 'portrait', name: 'Portrait post', width: 1080, height: 1350 },
   { id: 'story', name: 'Story / Reel', width: 1080, height: 1920 },
+  { id: 'tall', name: 'Tall 9:21', width: 1080, height: 2520 },
   { id: 'hd', name: 'HD 16:9', width: 1920, height: 1080 },
   { id: 'thumb', name: 'YouTube thumbnail', width: 1280, height: 720 },
   { id: 'banner', name: 'Banner', width: 1500, height: 500 },
@@ -206,9 +207,14 @@ export const CROP_RATIOS: { id: string; name: string; ratio: number | null }[] =
   { id: 'original', name: 'Original', ratio: -1 },
   { id: '1:1', name: '1:1', ratio: 1 },
   { id: '4:5', name: '4:5', ratio: 4 / 5 },
+  { id: '3:4', name: '3:4', ratio: 3 / 4 },
+  { id: '2:3', name: '2:3', ratio: 2 / 3 },
+  { id: '4:3', name: '4:3', ratio: 4 / 3 },
   { id: '3:2', name: '3:2', ratio: 3 / 2 },
   { id: '16:9', name: '16:9', ratio: 16 / 9 },
+  { id: '21:9', name: '21:9', ratio: 21 / 9 },
   { id: '9:16', name: '9:16', ratio: 9 / 16 },
+  { id: '9:21', name: '9:21', ratio: 9 / 21 },
 ]
 
 export const FONTS = [

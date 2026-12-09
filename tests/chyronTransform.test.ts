@@ -48,6 +48,17 @@ describe('chyron canvas transform & snapping', () => {
       expect(res.snap.x?.label).toBe('Right Safe (90%)')
     })
 
+    it('snaps the top and bottom edges to the 10% safe lines', () => {
+      const hh = ((bounds.height / p.height) * 100) / 2
+      const top = snapPosition(30, 10 + hh + 0.5, p, bounds)
+      expect(top.y).toBeCloseTo(10 + hh, 1)
+      expect(top.snap.y?.label).toBe('Top Safe (10%)')
+
+      const bottom = snapPosition(30, 90 - hh - 0.5, p, bounds)
+      expect(bottom.y).toBeCloseTo(90 - hh, 1)
+      expect(bottom.snap.y?.label).toBe('Bottom Safe (90%)')
+    })
+
     it('does not snap when position is far from any snap guides', () => {
       const res = snapPosition(60, 40, p, bounds)
       expect(res.x).toBe(60)

@@ -59,9 +59,58 @@
 }
 .safe-guides {
   position: absolute;
-  inset: 5%;
-  border: 1px dashed rgb(212 229 255 / 0.65);
+  inset: 0;
   pointer-events: none;
+  --guide-line: rgb(212 229 255 / 0.7);
+  --guide-shadow: 0 0 0 1px rgb(0 0 0 / 0.35);
+}
+/* Action safe: 5% in from every edge. Title safe: 10% in. Both match the snap lines. */
+.safe-guides__action,
+.safe-guides__title {
+  position: absolute;
+  border: 1px dashed var(--guide-line);
+  box-shadow: var(--guide-shadow);
+}
+.safe-guides__action {
+  inset: 5%;
+}
+.safe-guides__title {
+  inset: 10%;
+  border-style: solid;
+}
+.safe-guides span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 1px 4px;
+  font: 500 10px/1.2 var(--font-sans, system-ui, sans-serif);
+  line-height: 1.2;
+  color: #fff;
+  background: rgb(0 0 0 / 0.55);
+  white-space: nowrap;
+}
+/* Centre cross, so centring is visible without relying on the snap label. */
+.safe-guides__center {
+  position: absolute;
+  inset: 0;
+}
+.safe-guides__center::before,
+.safe-guides__center::after {
+  content: '';
+  position: absolute;
+  background: var(--guide-line);
+}
+.safe-guides__center::before {
+  left: 50%;
+  top: calc(50% - 8px);
+  width: 1px;
+  height: 16px;
+}
+.safe-guides__center::after {
+  top: 50%;
+  left: calc(50% - 8px);
+  height: 1px;
+  width: 16px;
 }
 .composition {
   position: relative;
