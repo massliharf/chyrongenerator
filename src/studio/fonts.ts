@@ -62,6 +62,29 @@ export async function loadFonts(name: FontName): Promise<Fonts> {
   ready.set(name, fonts)
   return fonts
 }
+/**
+ * SVG path data for a path, written from its commands.
+ *
+ * opentype.js 2.0's own `toPathData` runs an optimiser that writes `NaN` for
+ * some outlines (Bangers J, P and U, for one). A browser stops reading a path
+ * at the first bad number, so the letter drew as a sliver. This leaves the
+ * outline as the font draws it.
+ */
+export function pathData(path: Path, decimals = 3): string {
+  const n = (v: number | undefined) => {
+    if (typeof v !== 'number' || !Number.isFinite(v)) return '0'
+    const r = Math.round(v * 10 ** decimals) / 10 ** decimals
+    return String(Object.is(r, -0) ? 0 : r)
+  }
+  let d = ''
+  for (const c of path.commands) {
+    if (c.type === 'M' || c.type === 'L') d += `${c.type}${n(c.x)} ${n(c.y)}`
+    else if (c.type === 'Q') d += `Q${n(c.x1)} ${n(c.y1)} ${n(c.x)} ${n(c.y)}`
+    else if (c.type === 'C') d += `C${n(c.x1)} ${n(c.y1)} ${n(c.x2)} ${n(c.y2)} ${n(c.x)} ${n(c.y)}`
+    else if (c.type === 'Z') d += 'Z'
+  }
+  return d
+}
 export function outline(text: string, size: number, fonts: Fonts, subtitle = false) {
   const path = new Path()
   let x = 0
@@ -78,7 +101,7 @@ export function outline(text: string, size: number, fonts: Fonts, subtitle = fal
   if (!path.commands.length)
     return { d: '', width: x, advance: x, height: size, left: 0, top: -size * 0.75 }
   return {
-    d: path.toPathData(3),
+    d: pathData(path, 3),
     width: Math.max(x, box.x2) - Math.min(0, box.x1),
     advance: x,
     height: box.y2 - box.y1,
