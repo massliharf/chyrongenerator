@@ -1,5 +1,5 @@
 import { Path, type Font } from 'opentype.js'
-import { loadedFonts, type Fonts } from './fonts'
+import { loadedFonts, pathData, type Fonts } from './fonts'
 import type { Project, TextLayer } from './model'
 
 /**
@@ -93,7 +93,7 @@ export function textLayout(l: TextLayer, p: Pick<Project, 'width'>): TextLayout 
         x += advance(char) + tracking
       }
     })
-    d = path.toPathData(2)
+    d = pathData(path, 2)
   }
   const layout = { d, height, lines, ready: !!fonts, key }
   cache.set(key, layout)
